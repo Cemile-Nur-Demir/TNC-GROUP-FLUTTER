@@ -19,6 +19,7 @@ class _HomeScreenState extends State<HomeScreen> {
   List<Data> allProducts = [];
   ApiService apiService = ApiService();
   final Set<int> cartIds = {};
+  String searchQuery = "";
 
   @override
   void initState() {
@@ -51,6 +52,10 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final filteredProducts = allProducts.where((product) {
+      final name = product.name ?? "";
+      return name.toUpperCase().contains(searchQuery.toUpperCase());
+    }).toList();
     return Scaffold(
       backgroundColor: Colors.white,
       body: SafeArea(
@@ -63,7 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Text(
-                    "Discover",
+                    "Keşfet",
                     style: TextStyle(
                       fontSize: 34,
                       fontWeight: FontWeight.bold,
@@ -91,7 +96,7 @@ class _HomeScreenState extends State<HomeScreen> {
               SizedBox(height: 8),
 
               Text(
-                "Find your perfect device.",
+                "Size en uygun cihazı bulun",
                 style: TextStyle(fontSize: 16, color: Colors.grey),
               ),
 
@@ -105,12 +110,17 @@ class _HomeScreenState extends State<HomeScreen> {
                 child: TextField(
                   controller: searchController,
                   decoration: InputDecoration(
-                    hintText: "Search products",
+                    hintText: "Ara",
                     hintStyle: TextStyle(color: Colors.grey),
                     border: InputBorder.none,
                     prefixIcon: Icon(Icons.search_rounded, color: Colors.grey),
                     contentPadding: EdgeInsets.symmetric(vertical: 14),
                   ),
+                  onChanged: (value) {
+                    setState(() {
+                      searchQuery = value;
+                    });
+                  },
                 ),
               ),
               SizedBox(height: 16),
@@ -138,7 +148,7 @@ class _HomeScreenState extends State<HomeScreen> {
               else
                 Expanded(
                   child: GridView.builder(
-                    itemCount: allProducts.length,
+                    itemCount: filteredProducts.length,
                     gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                       crossAxisCount: 2,
                       crossAxisSpacing: 10,
@@ -146,7 +156,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       childAspectRatio: 0.7,
                     ),
                     itemBuilder: (context, index) {
-                      final product = allProducts[index];
+                      final product = filteredProducts[index];
 
                       return GestureDetector(
                         onTap: () {

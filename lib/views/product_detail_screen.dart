@@ -21,7 +21,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
     return Scaffold(
       backgroundColor: Colors.white,
       appBar: AppBar(
-        title: Text("Back"),
+        title: Text("Geri"),
         backgroundColor: Colors.white,
         leadingWidth: 20,
       ),
@@ -30,11 +30,14 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Image.network(
-                widget.product.image ?? "",
-                height: 350,
-                width: double.infinity,
-                fit: BoxFit.cover,
+              Hero(
+                tag: widget.product.id ?? 0,
+                child: Image.network(
+                  widget.product.image ?? "",
+                  height: 350,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
               ),
 
               Padding(
@@ -91,13 +94,25 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
                         setState(() {
                           widget.cartIds.add(widget.product.id ?? 0);
                         });
+
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(content: Text("Ürün Sepete Eklendi"),
+                          behavior: SnackBarBehavior.floating,
+                          backgroundColor: Colors.green,
+                          margin: EdgeInsets.only(
+                            bottom: 80,
+                            left: 20,
+                            right: 20,
+                          ),
+                          )
+                        );
                       },
                       style: ElevatedButton.styleFrom(
                         backgroundColor: Colors.black,
                         minimumSize: Size.fromHeight(50),
                       ),
                       child: Text(
-                        "Add to Cart",
+                        "Ürünü Ekle",
                         style: TextStyle(color: Colors.white),
                       ),
                     ),
